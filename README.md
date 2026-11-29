@@ -81,10 +81,26 @@ npx hyperframes transcribe "raw footage/your_clip.mov" --json
    - Put your raw clip in `raw footage/` (e.g. `raw footage/my_video.mov`)
    - Put your supporting visuals (logos, screenshots, GIFs, AVIFs) in `assets/`
    - *(Optional)* Add example edited videos in `references/` if you want a custom style
-3. **Paste this prompt into your AI agent:**
+3. **Customize Your Brand (`references/BRAND_SHEET.md`):**
+   Before running your first edit, fill in your own brand identity in `references/BRAND_SHEET.md` (or tell your AI agent directly in the prompt):
+   - **Creator / Brand Name & Handle:** e.g. `@yourhandle`
+   - **Brand Colors:**
+     - Card Surface (e.g. `#F5F2EB` warm cream or `#161922` dark)
+     - Primary Accent (e.g. `#E89A3C` amber / `#1E5A38` forest green)
+     - Text Color (e.g. `#1A1A24` ink on light, `#F4F3ED` cream on dark)
+   - **Typography:**
+     - Editorial / Hook Serif (default: `Instrument Serif` / `Playfair Display`)
+     - UI / Card Sans (default: `Inter`)
+     - Code / Terminal Mono (default: `JetBrains Mono`)
+     - Spoken Captions (default: `Instrument Serif Italic` collar pills)
+   - **CTA Keyword:** Your comment trigger word (e.g. `Comment "EDIT"` or `Comment "GIT"`)
+   - **Watermark Cleanup:** Tell the agent if your raw footage has a corner watermark (e.g. CapCut) to blur automatically
+
+4. **Paste this prompt into your AI agent:**
    ```text
    Analyze the raw video in raw footage/ and transcribe it with word-level timestamps.
    Read AGENTS.md and references/BRAND_SHEET.md.
+   Use my brand name, colors, typography, and CTA keyword: [YOUR BRAND DETAILS].
    Map all relevant files from assets/ to the spoken words.
    First generate a visual storyboard mockup image for my approval.
    Once approved, build the HyperFrames project and render an Instagram-ready
@@ -93,12 +109,20 @@ npx hyperframes transcribe "raw footage/your_clip.mov" --json
 
 ---
 
-## Instagram High-Quality Export Spec (Anti-Compression)
+## Instagram Algorithm & Quality Standard (Built-In)
 
-To prevent Instagram from crushing your video quality or causing macroblocking:
-- **HDR → SDR Tone-Mapping:** Always tone-map 10-bit HLG/HDR phone footage (`bt2020nc` / `arib-std-b67`) to `bt709` (`yuv420p`) before rendering.
-- **Codec:** Use **H.264 High Profile** (`libx264`, `-profile:v high -level:v 4.2`), **CRF 15**, **`-maxrate 20M -bufsize 40M`**, **`-movflags +faststart`**, and **AAC 320 kbps**.
-- **In Instagram App:** Enable *Settings → Data usage and media quality → Upload at highest quality*.
+This kit is tuned specifically to prevent Instagram from compressing, washing out, or downranking your Reels:
+
+| Requirement | Standard Used in This Kit | Why It Matters for Instagram |
+| :--- | :--- | :--- |
+| **Resolution & FPS** | `1080×1920` (`9:16`) @ **`60 fps`** | Native vertical Reels resolution with `lanczos` upscale + subtle `unsharp` (`3:3:0.35`) |
+| **Codec & Bitrate** | **H.264 High Profile** (`CRF 15`, `15–20 Mbps`, `+faststart`) | Prevents Instagram's server from crushing HEVC uploads into blocky H.264 |
+| **Color Space** | **HLG HDR → `bt709` SDR** (`yuv420p`) | Fixes washed-out highlights and color banding from phone HDR recordings |
+| **Watermark Removal** | Localized `delogo` blur on corner watermarks | Instagram's algorithm suppresses Reels with visible CapCut/TikTok logos |
+| **Reels Safe Zones** | Top cards `y=150–860px`, captions `y=1150px` | Keeps text clear of Instagram's top header, right buttons, and bottom caption bar |
+| **Audio Loudness** | Denoised + `loudnorm` (`-14 LUFS`, `AAC 320 kbps`) | Clean voice clarity with subtle UI SFX (`0.20–0.25` volume) |
+
+> **Before Posting on Instagram:** Enable **Settings → Data usage and media quality → Upload at highest quality** in the Instagram app so your phone does not pre-compress the video.
 
 ---
 

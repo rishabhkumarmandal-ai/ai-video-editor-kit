@@ -8,7 +8,8 @@ When a user drops a raw video in `raw footage/` and assets in `assets/`, follow 
 3. Extract a 4×3 contact sheet to inspect framing, collar caption zone, and any corner watermark (e.g., CapCut).
 
 ## 2. Storyboard First (Before Rendering)
-1. Map every spoken beat to assets in `assets/` and design rules in `references/BRAND_SHEET.md`:
+1. Check if the user provided custom brand colors, typography, brand name, or CTA keyword; otherwise default to `references/BRAND_SHEET.md`.
+2. Map every spoken beat to assets in `assets/` and design rules in `references/BRAND_SHEET.md`:
    - **Top 45%:** Floating cream/amber macOS-style cards (`#F5F2EB`, border `#E8B04B`, forest `#1E5A38`, amber `#A85E14`) or full-page cutaways (`#FBF8EE`).
    - **Bottom 55%:** Talking-head footage with `Instrument Serif` italic collar captions (`top: 1150px` on `1080×1920`).
    - **Audio:** Clean loudnormed voice (`-14 LUFS`) + subtle UI SFX from `kit/sfx/` (`0.20–0.25` volume).
