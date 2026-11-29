@@ -1,0 +1,24 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# User media (keep .gitkeep)
+raw footage/*
+!raw footage/.gitkeep
+assets/*
+!assets/.gitkeep
+exports/*
+!exports/.gitkeep
+
+# HyperFrames build & cache
+node_modules/
+**/.transcode-cache/
+**/.hyperframes/
+**/renders/
+**/exports/
+
+# Temp files
+*.log
+*.tmp
+/tmp/

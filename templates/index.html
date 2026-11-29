@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0c10; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #ground { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #0b0c10; z-index: 0; }
+      #footage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+      .card { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5.0" data-width="1080" data-height="1920">
+      <div id="ground" class="clip" data-start="0" data-duration="5.0" data-track-index="0"></div>
+      <!-- Replace with your prepared video & audio in assets/ -->
+      <div id="card-example" data-composition-id="card-example" data-composition-src="compositions/card_example.html"
+           class="card clip" data-start="0" data-duration="5.0" data-track-index="2" data-track-kind="graphics"
+           data-width="1080" data-height="1920"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
