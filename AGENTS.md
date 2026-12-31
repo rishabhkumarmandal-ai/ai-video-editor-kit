@@ -23,8 +23,18 @@ When a user drops a raw video in `raw footage/` and assets in `assets/`, follow 
 - Encode intermediate footage with `-g 30` keyframes for fast HyperFrames seeking.
 - Convert any short animated `.gif` assets to looping `.mp4` (`-stream_loop -1 -g 15 -pix_fmt yuv420p`) so HyperFrames frame extraction never stalls.
 
-## 4. Build, Validate & Render
-1. Build the HyperFrames project in `hyperprojects/<name>/` (using `templates/` and `kit/fonts/` + `kit/sfx/`).
+## 4. Branded Motion-Graphics B-Roll & Skills (`.agents/skills/`)
+Six MIT/CC0 skills from `Barty-Bart/motion-graphics` are installed in `.agents/skills/`:
+- **`motion-broll`** *(primary B-roll upgrade)* — spring-physics HTML/SVG UI morphs with 4-subframe 180° shutter motion blur, stretching indicators, smooth camera zooms, and animated cursor clicks. Always build clips using `kit/motion-broll/build_branded.py` so they inherit the flat minimalist chrome with `references/BRAND_SHEET.md` colors (`#FBF8EE` / `#F5F2EB`, border `#E8B04B`, forest `#1E5A38`, amber `#A85E14`) and bundled fonts (`Instrument Serif`, `Inter`, `JetBrains Mono`).
+  - Use `motion-broll` for short hero B-roll clips (1.5–5s) instead of flawed/typo-ridden AI-generated B-roll.
+  - Render to `1080×1920 @ 60 fps` MP4 (full-screen cutaway/flash) or transparent ProRes 4444 `.mov` (`bg: null`, panel overlay), then drop into `hyperprojects/<name>/assets/media/`.
+  - `NODE_PATH="$HOME/.local/share/motion-broll-pw/node_modules" node .agents/skills/motion-broll/engine/render.js motion/dist/01-clip.html motion/out/01-clip.mp4 60`
+- **`sound-effects`** — 100+ CC0 real SFX (`click`, `pop`, `ding`, `typing`, `whoosh`, `transition`, `riser`, `impact`, `ambience`) + beat-checked mixing script (`report.html`). Keep voice loudness on top (`-14 LUFS`).
+- **`object-separation`** — local person/product/hand cutout for text-behind-subject effects.
+- **`explainer-default` / `explainer-engaging` / `explainer-high-energy`** — standalone product demo, one-take story, and hype promo skills.
+
+## 5. Build, Validate & Render
+1. Build the HyperFrames project in `hyperprojects/<name>/` (using `templates/`, `kit/fonts/`, `kit/sfx/`, and any rendered `motion-broll` clips in `assets/media/`).
 2. Run `npx hyperframes lint --json` (must pass with `0` errors) and `npx hyperframes snapshot --at ...` to visually inspect frames.
 3. Render at `60 fps` (`npx hyperframes render --fps 60 --quality high -o exports/raw_render.mp4`).
 4. Encode the final Instagram master with **H.264 High Profile**:
