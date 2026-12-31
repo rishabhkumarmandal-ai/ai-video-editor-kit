@@ -22,3 +22,7 @@ node_modules/
 *.log
 *.tmp
 /tmp/
+
+# Local working builds
+motion/
+hyperprojects/

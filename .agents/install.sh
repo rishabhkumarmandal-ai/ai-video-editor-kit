@@ -53,9 +53,15 @@ if ! hyperframes browser path >/dev/null 2>&1; then
   hyperframes browser ensure
 fi
 
-# 3. Python Pillow for kit/scripts/make_card.py
+# 3. Python packages (Pillow for make_card.py, numpy + librosa for motion-broll & sound-effects)
 if ! python3 -c "import PIL" >/dev/null 2>&1; then
   python3 -m pip install --quiet Pillow
+fi
+if ! python3 -c "import numpy" >/dev/null 2>&1; then
+  python3 -m pip install --quiet numpy || python3 -m pip install --quiet --break-system-packages numpy
+fi
+if ! python3 -c "import librosa" >/dev/null 2>&1; then
+  python3 -m pip install --quiet librosa soundfile || python3 -m pip install --quiet --break-system-packages librosa soundfile
 fi
 
 # 4. whisper.cpp (whisper-cli) + large-v3-turbo-q5_0 model
@@ -77,6 +83,18 @@ if [ ! -s "$MODEL_PATH" ]; then
   bash "$WHISPER_DIR/models/download-ggml-model.sh" large-v3-turbo-q5_0
 fi
 
-# 5. Quick health check
+# 5. Node Playwright + Chromium for motion-broll 4-subframe motion-blur renderer
+PW_DIR="$HOME/.local/share/motion-broll-pw"
+if [ ! -d "$PW_DIR/node_modules/playwright" ]; then
+  mkdir -p "$PW_DIR"
+  [ -f "$PW_DIR/package.json" ] || echo '{"private":true}' > "$PW_DIR/package.json"
+  (cd "$PW_DIR" && npm install --silent playwright && npx playwright install chromium)
+fi
+if [ -f "$HOME/.bashrc" ]; then
+  grep -qxF 'export MOTION_PW_NODE_PATH="$HOME/.local/share/motion-broll-pw/node_modules"' "$HOME/.bashrc" || \
+    echo 'export MOTION_PW_NODE_PATH="$HOME/.local/share/motion-broll-pw/node_modules"' >> "$HOME/.bashrc"
+fi
+
+# 6. Quick health check
 hyperframes doctor
-echo "ai-video-editor-kit environment ready."
+echo "ai-video-editor-kit environment ready (HyperFrames + whisper.cpp + motion-graphics skills)."

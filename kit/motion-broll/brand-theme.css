@@ -1,0 +1,87 @@
+/* Brand Theme Override for motion-broll (BRAND_SHEET.md)
+ * Flat minimalist motion-broll chrome with warm cream/forest/amber palette.
+ * Injected after motion-broll's base.css by kit/motion-broll/build_branded.py.
+ */
+:root {
+  --mg-canvas: #FBF8EE;
+  --mg-surface: #F5F2EB;
+  --mg-surface-alt: #EBE6D8;
+  --mg-divider: #DFD9C8;
+  --mg-ink: #1A1A24;
+  --mg-ink-muted: #5C584E;
+  --mg-border: #E8B04B;
+  --mg-accent: #1E5A38;
+  --mg-accent-warm: #A85E14;
+  --mg-accent-soft: #E5F0E9;
+  --mg-amber-soft: #F7ECDA;
+}
+
+@font-face { font-family: "Inter"; font-weight: 400; src: url(data:font/woff2;base64,__INTER_400__) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url(data:font/woff2;base64,__INTER_500__) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url(data:font/woff2;base64,__INTER_600__) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url(data:font/woff2;base64,__INTER_700__) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url(data:font/woff2;base64,__INTER_800__) format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: normal; src: url(data:font/woff2;base64,__ISERIF_REG__) format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: italic; src: url(data:font/woff2;base64,__ISERIF_ITAL__) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url(data:font/truetype;base64,__JBMONO__) format("truetype"); }
+
+html, body {
+  background: var(--mg-canvas);
+  color: var(--mg-ink);
+}
+html:not(.alpha) body.preview {
+  background: var(--mg-canvas);
+}
+
+#stage {
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--mg-ink);
+}
+
+/* Flat minimalist chrome: crisp border, clean grounded shadow, no neon glow */
+#shape {
+  background: var(--mg-surface);
+  border: 2px solid var(--mg-border);
+  box-shadow: 0 2px 4px rgba(26, 26, 36, 0.05), 0 12px 26px -10px rgba(26, 26, 36, 0.14);
+}
+html.alpha #shape {
+  box-shadow: none;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+.serif {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+.serif-italic {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+}
+
+/* Reusable flat UI helpers matching BRAND_SHEET.md */
+.mg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--mg-accent);
+  color: var(--mg-surface);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.mg-pill.amber {
+  background: var(--mg-accent-warm);
+  color: #FFF8EC;
+}
+.mg-pill.soft {
+  background: var(--mg-accent-soft);
+  color: var(--mg-accent);
+  border: 1.5px solid var(--mg-accent);
+}
+.mg-divider {
+  background: var(--mg-divider);
+}
